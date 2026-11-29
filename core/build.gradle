@@ -1,0 +1,6 @@
+plugins { id 'java-library' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+sourceSets {
+    main { java { srcDir(zipTree(rootProject.file('skyfall-stage1.zip')).matching { include 'skyfall/core/src/main/java/**/*.java' }) } }
+    test { java { srcDir(zipTree(rootProject.file('skyfall-stage1.zip')).matching { include 'skyfall/core/src/test/java/**/*.java' }) } }
+}
