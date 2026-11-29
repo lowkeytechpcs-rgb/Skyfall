@@ -31,6 +31,12 @@ public abstract class CameraMixin {
         float distance = c.cameraDistance();
         if (distance < 0.05f) return;
 
+        // Short, eased zoom punches add emphasis without changing player movement.
+        float speedForZoom = MathHelper.clamp(c.speedFactor(), 0.0f, 1.5f);
+        double pulse = Math.pow(Math.max(0.0, Math.sin(c.activeSeconds() * 2.6)), 8.0);
+        distance *= (float)(1.0 - 0.10 * speedForZoom * pulse);
+        distance = Math.max(0.35f, distance);
+
         // orbitAngle is maintained in degrees by the core controller.
         float orbitYaw = focusedEntity.getYaw() + c.orbitAngle();
         float yawRad = orbitYaw * MathHelper.RADIANS_PER_DEGREE;
