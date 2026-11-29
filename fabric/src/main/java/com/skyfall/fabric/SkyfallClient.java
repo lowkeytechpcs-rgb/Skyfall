@@ -26,6 +26,8 @@ public final class SkyfallClient implements ClientModInitializer {
     private static CinematicController controller;
     private static KeyBinding cinematic, camera, aura, cycleAura, nextEmote, clearEmote;
 
+    public static CinematicController controller() { return controller; }
+
     @Override public void onInitializeClient() {
         config = loadConfig(); controller = new CinematicController(config);
         cinematic = key("key.skyfall.cinematic", GLFW.GLFW_KEY_L);
