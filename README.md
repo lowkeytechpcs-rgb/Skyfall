@@ -1,19 +1,39 @@
 # Skyfall – The Aura Farming Experience
 
-Client-side Fabric mod for **Minecraft 1.21.1 / Java 21**. Skyfall adds cinematic falling, visual-time slow motion, aura particles, an on-screen status HUD, and selectable mid-air emotes. It does not modify server ticks, movement, or network synchronization.
+Client-side Fabric mod for **Minecraft 1.21.1 / Java 21**.
+
+Skyfall adds cinematic falling, visual-time slow motion, aura particles, and mid-air emotes. Its visual-time scale does not slow server ticks or change player movement.
 
 ## Controls
+
 - `L` – toggle cinematic falling
-- `K` – toggle camera-effects state
+- `K` – toggle cinematic camera effects
 - `G` – toggle aura mode
 - `H` – cycle aura style
-- `J` – cycle/select emote
-- `\\` – clear emote
+- `J` – cycle through mid-air emotes
+- `\\` – clear the current emote
 
 All controls can be rebound in Minecraft Controls under Skyfall.
 
-## Build
-Install JDK 21 and Gradle 8.12, then run `gradle wrapper --gradle-version 8.12` followed by `./gradlew :fabric:build`. The jar is written to `fabric/build/libs/`.
+## Current visual features
 
-## Current implementation scope
-Fabric 1.21.1 client adapter; core fall tracking and visual timing; aura particle spawning; HUD; configurable properties file at `config/skyfall.properties`; keybinds. Full camera choreography and actual player-model pose animation are not yet implemented. No other Minecraft versions/loaders are claimed supported.
+- Smoothly blended full-body player-model poses for the ten built-in emotes.
+- Camera-only cinematic bank and orbit influence while the sequence is active.
+- Speed-sensitive camera movement, visual slow-motion indicator, aura particles, and HUD.
+- Settings persisted to `config/skyfall.properties`.
+
+The emote pose mixin affects the local player's rendered model; it does not change server-side player movement or other players' models. Camera choreography is an initial pass: it adjusts camera orientation, not a collision-aware orbit camera rail.
+
+## Build
+
+Requires JDK 21 and Gradle 8.12 or newer. Run:
+
+```sh
+gradle :fabric:build
+```
+
+The jar should be generated in `fabric/build/libs/`.
+
+## Compatibility
+
+This project targets Fabric on Minecraft 1.21.1 with Java 21. Other Minecraft versions and loaders are not currently supported.
