@@ -18,7 +18,7 @@ All controls can be rebound in Minecraft Controls under Skyfall.
 ## Current visual features
 
 - Smoothly blended full-body player-model poses for the ten built-in emotes.
-- Camera-only cinematic bank and orbit influence while the sequence is active.
+- Collision-aware third-person orbit camera with speed-driven angle, elevation, and subtle zoom punches. The camera ray clips against solid block shapes and never changes player movement.
 - Speed-sensitive camera movement, visual slow-motion indicator, aura particles, and HUD.
 - Settings persisted to `config/skyfall.properties`.
 
