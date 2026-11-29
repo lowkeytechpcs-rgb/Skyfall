@@ -4,8 +4,22 @@
   "version": "${version}",
   "name": "Skyfall",
   "description": "Cinematic falling, visual slow motion, aura effects and mid-air emote controls.",
-  "authors": ["Skyfall"],
+  "authors": [
+    "Skyfall"
+  ],
   "environment": "client",
-  "entrypoints": { "client": ["com.skyfall.fabric.SkyfallClient"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "client": [
+      "com.skyfall.fabric.SkyfallClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "skyfall.mixins.json"
+  ]
 }
